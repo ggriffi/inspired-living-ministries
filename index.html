@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspired Living Ministries</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown-dark:  #2c1a0e;
+      --brown-mid:   #5c3d2b;
+      --gold:        #c49a5a;
+      --gold-light:  #e6c98a;
+      --cream:       #f8f0e4;
+      --cream-dark:  #efe3d0;
+      --white:       #ffffff;
+      --text-dark:   #2c1a0e;
+      --text-mid:    #5c3d2b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ──────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 70px;
+      background: rgba(44, 26, 14, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 46px;
+      width: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+
+    .nav-logo-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--brown-dark) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 700 !important;
+      transition: background 0.25s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--brown-dark) !important; }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('Inspired Living.jpg') center center / cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+
+    #hero:hover .hero-bg { transform: scale(1.0); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(44, 26, 14, 0.52) 0%,
+        rgba(44, 26, 14, 0.28) 50%,
+        rgba(44, 26, 14, 0.62) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 2rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(230, 201, 138, 0.5);
+      border-radius: 30px;
+      padding: 0.35rem 1.1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      color: #fff;
+      line-height: 1.05;
+      text-shadow: 0 2px 24px rgba(44,26,14,0.55);
+      margin-bottom: 1rem;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 2.4rem;
+      font-style: italic;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--brown-dark);
+      padding: 0.85rem 2.1rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 0.85rem 2.1rem;
+      border-radius: 40px;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      font-weight: 400;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s, transform 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll span { display: block; width: 1px; height: 40px; background: rgba(255,255,255,0.35); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+    /* ── SECTION SHELL ───────────────────────────────── */
+    section { padding: 5.5rem 2rem; }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--brown-dark);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-body {
+      font-size: 1.02rem;
+      color: var(--text-mid);
+      max-width: 660px;
+      font-weight: 300;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin: 1.1rem 0 1.8rem;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────── */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 30px 70px rgba(44,26,14,0.18);
+      display: block;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -1.4rem;
+      right: -1.4rem;
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(44,26,14,0.25);
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .about-verse {
+      margin-top: 2rem;
+      padding: 1.4rem 1.6rem;
+      border-left: 3px solid var(--gold);
+      background: var(--cream);
+      border-radius: 0 12px 12px 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--text-mid);
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .about-verse cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── PILLARS ─────────────────────────────────────── */
+    #pillars {
+      background: linear-gradient(135deg, var(--brown-dark) 0%, #3e2410 100%);
+      color: #fff;
+    }
+
+    #pillars .section-title { color: #fff; }
+    #pillars .section-body  { color: rgba(255,255,255,0.7); }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .pillar-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(196,154,90,0.25);
+      border-radius: 18px;
+      padding: 2.2rem 1.8rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .pillar-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-5px);
+    }
+
+    .pillar-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
+      color: var(--gold-light);
+      margin-bottom: 0.7rem;
+    }
+
+    .pillar-text {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ── GROUPS ──────────────────────────────────────── */
+    #groups { background: var(--cream); }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      margin-top: 3rem;
+    }
+
+    .group-card {
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(44,26,14,0.08);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .group-card:hover {
+      box-shadow: 0 18px 50px rgba(44,26,14,0.15);
+      transform: translateY(-4px);
+    }
+
+    .group-card-top {
+      height: 8px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+
+    .group-card-body { padding: 1.8rem; }
+
+    .group-day {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .group-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem;
+      color: var(--brown-dark);
+      margin-bottom: 0.7rem;
+    }
+
+    .group-desc {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .group-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .group-link:hover { border-color: var(--gold); }
+
+    /* ── SCRIPTURE BANNER ────────────────────────────── */
+    #scripture {
+      background: url('Inspired Living.jpg') center 60% / cover no-repeat fixed;
+      padding: 7rem 2rem;
+      position: relative;
+    }
+
+    .scripture-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 26, 14, 0.72);
+    }
+
+    .scripture-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .scripture-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      color: var(--cream);
+      font-style: italic;
+      line-height: 1.65;
+      margin-bottom: 1.4rem;
+    }
+
+    .scripture-ref {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── CONNECT ─────────────────────────────────────── */
+    #connect { background: var(--white); }
+
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .connect-form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text-dark);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .connect-info { display: flex; flex-direction: column; gap: 2rem; }
+
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+
+    .info-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .info-value {
+      font-size: 0.96rem;
+      color: var(--text-mid);
+      font-weight: 300;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--brown-dark);
+      color: rgba(255,255,255,0.55);
+      padding: 3.5rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-brand img {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+
+    .footer-brand-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      max-width: 240px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .footer-col ul a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.8rem;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid,
+      .connect-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .about-badge { right: 0.5rem; bottom: -1rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; gap: 2rem; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 4rem 1.2rem; }
+      .pillars-grid { gap: 1.2rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">
+      <img src="Inspired thumbnail.jpg" alt="Inspired Living Ministries logo" />
+      <span class="nav-logo-text">Inspired Living<br>Ministries</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#pillars">Our Values</a></li>
+      <li><a href="#groups">Groups</a></li>
+      <li><a href="#scripture">Scripture</a></li>
+      <li><a href="#connect" class="nav-cta">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Adult Ministry</span>
+      <h1 class="hero-title">Inspired Living<br>Ministries</h1>
+      <p class="hero-tagline">2 Timothy 3:16 &nbsp;·&nbsp; Fully Equipped</p>
+      <div class="hero-buttons">
+        <a href="#connect" class="btn-primary">Join a Group</a>
+        <a href="#about" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span></span>
+      Scroll
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-image-wrap">
+          <img src="Inspired Living.jpg" alt="Open Bible at sunrise on a dock" />
+          <div class="about-badge">Rooted<br>in the Word</div>
+        </div>
+        <div>
+          <p class="section-label">Who We Are</p>
+          <h2 class="section-title">A Community Built on Truth</h2>
+          <div class="divider"></div>
+          <p class="section-body">
+            Inspired Living Ministries is an adult ministry dedicated to helping men and women go deeper in their faith, build authentic relationships, and live fully equipped for every good work God has prepared for them.
+          </p>
+          <p class="section-body" style="margin-top: 1rem;">
+            We believe Scripture is alive, active, and transformative. Our gatherings are designed around honest conversation, sound teaching, and the kind of community that encourages real growth.
+          </p>
+          <blockquote class="about-verse">
+            "All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness, so that the servant of God may be thoroughly equipped for every good work."
+            <cite>— 2 Timothy 3:16–17</cite>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section id="pillars">
+    <div class="section-inner">
+      <p class="section-label" style="color: var(--gold);">What We're About</p>
+      <h2 class="section-title">Our Core Values</h2>
+      <div class="divider" style="background: linear-gradient(90deg, var(--gold), transparent);"></div>
+      <p class="section-body">
+        Everything we do flows from these convictions — they shape how we study, how we serve, and how we love one another.
+      </p>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">📖</div>
+          <h3 class="pillar-title">Scripture-Centered</h3>
+          <p class="pillar-text">The Bible is our anchor and authority. We study it together seriously, honestly, and with humility — letting it shape every area of our lives.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🤝</div>
+          <h3 class="pillar-title">Authentic Community</h3>
+          <p class="pillar-text">Life is richer when you don't walk it alone. We create space for real friendships, honest conversations, and carrying one another's burdens.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">✨</div>
+          <h3 class="pillar-title">Purposeful Living</h3>
+          <p class="pillar-text">We believe every adult has been called and equipped for meaningful impact — in their home, workplace, and neighborhood.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🙏</div>
+          <h3 class="pillar-title">Prayer-Driven</h3>
+          <p class="pillar-text">Prayer is not a last resort — it's our first response. We cultivate a culture of dependence on God in every season of life.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🌱</div>
+          <h3 class="pillar-title">Continuous Growth</h3>
+          <p class="pillar-text">Faith is a journey, not a destination. We encourage one another to keep growing — intellectually, spiritually, and relationally.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">💛</div>
+          <h3 class="pillar-title">Generous Service</h3>
+          <p class="pillar-text">We are sent, not just gathered. Our ministry extends into our community through acts of service, generosity, and love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUPS -->
+  <section id="groups">
+    <div class="section-inner">
+      <p class="section-label">Get Connected</p>
+      <h2 class="section-title">Find Your Group</h2>
+      <div class="divider"></div>
+      <p class="section-body">Small groups are where community happens. Find a gathering that fits your season of life and start growing together.</p>
+      <div class="groups-grid">
+        <div class="group-card">
+          <div class="group-card-top"></div>
+          <div class="group-card-body">
+            <p class="group-day">Sundays · 9:00 AM</p>
+            <h3 class="group-name">Word & Coffee</h3>
+            <p class="group-desc">An informal Sunday morning group for adults who want to dig into the week's Scripture with good coffee and honest discussion.</p>
+            <a href="#connect" class="group-link">Learn More &rarr;</a>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="group-card-top"></div>
+          <div class="group-card-body">
+            <p class="group-day">Tuesdays · 7:00 PM</p>
+            <h3 class="group-name">Men's Study</h3>
+            <p class="group-desc">A straightforward Bible study for men — no fluff, just truth. Accountability, fellowship, and real conversations about faith and life.</p>
+            <a href="#connect" class="group-link">Learn More &rarr;</a>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="group-card-top"></div>
+          <div class="group-card-body">
+            <p class="group-day">Wednesdays · 6:30 PM</p>
+            <h3 class="group-name">Women's Circle</h3>
+            <p class="group-desc">A warm, welcoming space for women to study Scripture together, encourage one another, and walk through life's joys and challenges.</p>
+            <a href="#connect" class="group-link">Learn More &rarr;</a>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="group-card-top"></div>
+          <div class="group-card-body">
+            <p class="group-day">Thursdays · 7:00 PM</p>
+            <h3 class="group-name">Couples Community</h3>
+            <p class="group-desc">Built for married couples navigating faith, family, and life together — studying God's design for relationships and supporting one another.</p>
+            <a href="#connect" class="group-link">Learn More &rarr;</a>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="group-card-top"></div>
+          <div class="group-card-body">
+            <p class="group-day">Saturdays · 8:00 AM</p>
+            <h3 class="group-name">Prayer Breakfast</h3>
+            <p class="group-desc">Start your Saturday in prayer. We share a simple meal, lift up needs together, and go out equipped and encouraged for the week ahead.</p>
+            <a href="#connect" class="group-link">Learn More &rarr;</a>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="group-card-top" style="background: var(--brown-dark);"></div>
+          <div class="group-card-body">
+            <p class="group-day">Flexible Schedule</p>
+            <h3 class="group-name">New Here?</h3>
+            <p class="group-desc">Not sure where to start? Reach out and we'll help connect you to the right group for your life stage and schedule.</p>
+            <a href="#connect" class="group-link">Get Connected &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPTURE BANNER -->
+  <section id="scripture">
+    <div class="scripture-overlay"></div>
+    <div class="scripture-inner">
+      <p class="scripture-ref" style="margin-bottom: 1.5rem; color: var(--gold-light);">Our Foundation</p>
+      <blockquote class="scripture-quote">
+        "All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness, so that the servant of God may be thoroughly equipped for every good work."
+      </blockquote>
+      <p class="scripture-ref">2 Timothy 3:16–17 &nbsp;|&nbsp; NIV</p>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section id="connect">
+    <div class="section-inner">
+      <div class="connect-grid">
+        <div>
+          <p class="section-label">Get In Touch</p>
+          <h2 class="section-title">We'd Love to Hear From You</h2>
+          <div class="divider"></div>
+          <p class="section-body" style="margin-bottom: 2.5rem;">
+            Ready to join a group, have a question, or just want to know more? Fill out the form and someone from our team will be in touch soon.
+          </p>
+          <div class="connect-info">
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div>
+                <p class="info-label">Location</p>
+                <p class="info-value">Meeting locations shared upon registration</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📧</div>
+              <div>
+                <p class="info-label">Email</p>
+                <p class="info-value">hello@inspiredlivingministries.org</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">🕊️</div>
+              <div>
+                <p class="info-label">Mission</p>
+                <p class="info-value">Equipping adults to live fully by the Word of God</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form class="connect-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label for="interest">I'm Interested In</label>
+            <select id="interest" name="interest">
+              <option value="">Select a group or topic...</option>
+              <option>Word &amp; Coffee (Sundays)</option>
+              <option>Men's Study (Tuesdays)</option>
+              <option>Women's Circle (Wednesdays)</option>
+              <option>Couples Community (Thursdays)</option>
+              <option>Prayer Breakfast (Saturdays)</option>
+              <option>Help me find the right group</option>
+              <option>General Information</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message (optional)</label>
+            <textarea id="message" name="message" placeholder="Share anything that would help us connect you well..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="border: none; cursor: pointer; font-family: 'Lato', sans-serif; width: fit-content;">
+            Send Message
+          </button>
+          <p id="form-success" style="display:none; color: var(--gold); font-size: 0.9rem; font-weight: 700;">
+            Thank you! We'll be in touch soon.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <img src="Inspired thumbnail.jpg" alt="Inspired Living Ministries" />
+            <span class="footer-brand-name">Inspired Living Ministries</span>
+          </div>
+          <p class="footer-tagline">Equipping adults to live fully by the Word of God — rooted, connected, and sent.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Ministry</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#pillars">Our Values</a></li>
+            <li><a href="#groups">Groups</a></li>
+            <li><a href="#scripture">Our Foundation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#connect">Contact Us</a></li>
+            <li><a href="#connect">Join a Group</a></li>
+            <li><a href="#connect">Prayer Requests</a></li>
+            <li><a href="#connect">Newsletter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Podcast</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Inspired Living Ministries. All rights reserved.</span>
+        <span>2 Timothy 3:16 &nbsp;·&nbsp; Fully Equipped</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-success').style.display = 'block';
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('form-success').style.display = 'none';
+      }, 5000);
+    }
+
+    // Subtle nav background on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(44, 26, 14, 0.97)'
+        : 'rgba(44, 26, 14, 0.88)';
+    });
+  </script>
+</body>
+</html>
